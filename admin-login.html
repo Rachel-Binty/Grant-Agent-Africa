@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Staff Portal — GrantAgent Africa</title>
+<style>
+  :root{--bg:#0a0a0a;--bg2:#141414;--gold:#C9A961;--gold2:#8B6914;--white:#ffffff;--gray:#606060;--border:#2A2A2A;--red:#C94040;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--white);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .lockbar{position:fixed;top:0;left:0;right:0;background:#1a0000;border-bottom:2px solid var(--red);padding:10px 24px;display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--red);font-weight:600;letter-spacing:.3px;}
+  .lockbar span{color:#aaa;font-weight:400;}
+  .wrap{width:100%;max-width:420px;padding:24px 20px;}
+  .logo-area{text-align:center;margin-bottom:32px;}
+  .logo-area .shield{font-size:2.4rem;margin-bottom:8px;}
+  .logo-area h2{font-size:1.5rem;font-weight:800;color:var(--gold);}
+  .logo-area p{font-size:.82rem;color:var(--gray);margin-top:4px;}
+  .card{background:var(--bg2);border:1px solid #2a0000;border-top:3px solid var(--red);border-radius:8px;padding:36px;}
+  .restricted-badge{background:#2a0000;border:1px solid var(--red);color:var(--red);font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:4px;display:inline-block;margin-bottom:20px;letter-spacing:.5px;}
+  .form-group{margin-bottom:18px;}
+  label{display:block;font-size:.83rem;color:#ccc;margin-bottom:5px;font-weight:500;}
+  input{width:100%;padding:11px 14px;background:#0a0a0a;border:1px solid var(--border);border-radius:6px;color:var(--white);font-size:.93rem;transition:border-color .2s;}
+  input:focus{outline:none;border-color:var(--red);}
+  .btn{width:100%;padding:13px;background:var(--red);color:#fff;font-weight:700;font-size:.97rem;border:none;border-radius:6px;cursor:pointer;transition:background .2s;margin-top:4px;}
+  .btn:hover{background:#a03030;}
+  .back-link{text-align:center;margin-top:20px;font-size:.82rem;}
+  .back-link a{color:var(--gray);text-decoration:none;}
+  .back-link a:hover{color:var(--gold);}
+  .warning-box{background:#1a0000;border:1px solid #440000;border-radius:6px;padding:12px 14px;font-size:.8rem;color:#ccc;margin-top:20px;line-height:1.5;}
+  .warning-box strong{color:var(--red);}
+  footer{position:fixed;bottom:0;left:0;right:0;text-align:center;padding:12px;color:var(--gray);font-size:.72rem;border-top:1px solid var(--border);background:var(--bg);}
+</style>
+</head>
+<body>
+
+<div class="lockbar">
+  🔒 RESTRICTED ACCESS &nbsp;<span>Authorised staff only · Unauthorised access is prohibited</span>
+</div>
+
+<div class="wrap">
+  <div class="logo-area">
+    <div class="shield">🛡️</div>
+    <h2>Staff Portal</h2>
+    <p>GrantAgent Africa · Administration</p>
+  </div>
+
+  <div class="card">
+    <div class="restricted-badge">🔐 RESTRICTED</div>
+
+    <form id="adminForm" onsubmit="handleAdminLogin(event)">
+      <div class="form-group">
+        <label for="staffId">Staff ID</label>
+        <input type="text" id="staffId" placeholder="e.g. STAFF-001" required autocomplete="off"/>
+      </div>
+      <div class="form-group">
+        <label for="adminPassword">Password</label>
+        <input type="password" id="adminPassword" placeholder="Enter your staff password" required/>
+      </div>
+      <div class="form-group">
+        <label for="twofa">2FA Verification Code</label>
+        <input type="text" id="twofa" placeholder="6-digit code" maxlength="6" required autocomplete="off"/>
+      </div>
+      <button type="submit" class="btn">🔐 Secure Login</button>
+    </form>
+
+    <div class="warning-box">
+      <strong>⚠️ Warning:</strong> This portal is for authorised GrantAgent Africa staff only.
+      All login attempts are logged and monitored. Unauthorised access attempts will be reported.
+    </div>
+  </div>
+
+  <div class="back-link">
+    <a href="login.html">← Back to user login</a>
+  </div>
+</div>
+
+<footer>GrantAgent Africa · Staff Administration Portal · Africa Nazarene University</footer>
+
+<script>
+function handleAdminLogin(e) {
+  e.preventDefault();
+  const staffId = document.getElementById('staffId').value.trim();
+  const password = document.getElementById('adminPassword').value;
+  const twofa = document.getElementById('twofa').value.trim();
+  if (staffId && password && twofa.length === 6) {
+    // Redirect to admin dashboard
+    window.location.href = 'admin-dashboard.html';
+  } else if (twofa.length !== 6) {
+    alert('Please enter a valid 6-digit 2FA code.');
+  }
+}
+</script>
+</body>
+</html>

@@ -94,10 +94,9 @@ function handleLogin(e) {
   e.preventDefault();
   const email = document.getElementById('email').value;
   const password = document.getElementById('password').value;
-  // Demo: redirect to opportunities page
   if (email && password) {
-    alert('Login successful! Redirecting to your dashboard...');
-    window.location.href = 'opportunities.html';
+    // Redirect back to the main website
+    window.location.href = 'index.html';
   }
 }
 </script>
