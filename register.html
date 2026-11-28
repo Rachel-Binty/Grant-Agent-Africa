@@ -1,183 +1,260 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Register your organisation — GrantAgent Africa</title>
-<link rel="icon" href="favicon.svg" />
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GrantAgent Africa — Register</title>
 <style>
-  :root { --gold:#c9a961; --bg:#0f0f0f; --card:#1a1a1a; --border:#2a2a2a; --muted:#9a9a9a; --fg:#f5f5f5; }
-  body { font-family: 'Inter', sans-serif; background:var(--bg); color:var(--fg); }
-  .font-serif { font-family: 'Fraunces', serif; }
-  .text-gold { color: var(--gold); }
-  .bg-card { background: var(--card); }
-  .text-muted { color: var(--muted); }
-  .btn-primary { background: var(--gold); color:#1a1a1a; }
-  .btn-primary:hover { opacity:.9; }
-  input, select { background: #111; border: 1px solid var(--border); color: var(--fg); border-radius: 0.5rem; padding: 0.65rem 0.9rem; width: 100%; font-size: 0.9rem; }
-  input:focus, select:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
-  label { font-size: 0.8rem; color: var(--muted); display: block; margin-bottom: 0.4rem; }
-  .field { margin-bottom: 1.2rem; }
-  .err { color: #f87171; font-size: 0.8rem; margin-top: 0.75rem; display: none; }
+  :root{--bg:#111111;--bg2:#1C1C1C;--gold:#C9A961;--gold2:#8B6914;--white:#ffffff;--gray:#606060;--border:#2A2A2A;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--white);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;}
+  .topbar{background:var(--bg2);border-bottom:2px solid var(--gold);padding:14px 32px;display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-size:1.4rem;font-weight:800;color:var(--gold);}
+  .logo span{color:var(--white);font-weight:300;}
+  .topbar-links a{color:var(--gray);text-decoration:none;font-size:.85rem;margin-left:20px;}
+  .topbar-links a:hover{color:var(--gold);}
+  .hero{background:linear-gradient(135deg,#1a1200 0%,var(--bg) 60%);padding:40px 32px 28px;text-align:center;}
+  .hero h1{font-size:1.9rem;font-weight:800;color:var(--gold);margin-bottom:6px;}
+  .hero p{color:#aaa;font-size:.93rem;}
+  .main{flex:1;display:flex;justify-content:center;padding:36px 20px 60px;}
+  .card{background:var(--bg2);border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:8px;padding:40px;width:100%;max-width:560px;}
+  /* Tab switcher */
+  .tabs{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap;}
+  .tab-btn{flex:1;min-width:120px;padding:10px 8px;background:#0d0d0d;border:1px solid var(--border);border-radius:6px;color:var(--gray);font-size:.82rem;cursor:pointer;text-align:center;transition:all .2s;font-weight:500;}
+  .tab-btn:hover{border-color:var(--gold);color:var(--gold);}
+  .tab-btn.active{background:var(--gold);color:#111;border-color:var(--gold);font-weight:700;}
+  .tab-btn .tab-icon{display:block;font-size:1.2rem;margin-bottom:4px;}
+  /* Form sections */
+  .form-section{display:none;}
+  .form-section.active{display:block;}
+  .section-header{margin-bottom:20px;}
+  .section-title{font-size:1.1rem;font-weight:700;color:var(--gold);}
+  .section-desc{font-size:.82rem;color:var(--gray);margin-top:4px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:500px){.form-row{grid-template-columns:1fr;}}
+  .form-group{margin-bottom:16px;}
+  label{display:block;font-size:.83rem;color:#ccc;margin-bottom:5px;font-weight:500;}
+  input,select,textarea{width:100%;padding:11px 14px;background:#0d0d0d;border:1px solid var(--border);border-radius:6px;color:var(--white);font-size:.93rem;transition:border-color .2s;font-family:inherit;}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);}
+  select option{background:#1C1C1C;}
+  .btn{width:100%;padding:13px;background:var(--gold);color:#111;font-weight:700;font-size:.97rem;border:none;border-radius:6px;cursor:pointer;transition:background .2s;margin-top:4px;}
+  .btn:hover{background:var(--gold2);color:#fff;}
+  .alt-link{text-align:center;margin-top:18px;font-size:.85rem;color:var(--gray);}
+  .alt-link a{color:var(--gold);text-decoration:none;font-weight:600;}
+  footer{text-align:center;padding:16px;color:var(--gray);font-size:.75rem;border-top:1px solid var(--border);}
 </style>
 </head>
-<body class="min-h-screen">
+<body>
 
-<header class="sticky top-0 z-40 border-b border-[#2a2a2a] bg-black/70 backdrop-blur">
-  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-    <a href="index.html" class="font-serif text-xl font-semibold">Grant<span class="text-gold">Agent</span> Africa</a>
-    <nav class="hidden md:flex items-center gap-8 text-sm" id="nav">
-      <a href="index.html#how" class="text-[#9a9a9a] hover:text-white">How it works</a>
-      <a href="opportunities.html" class="text-[#9a9a9a] hover:text-white">Opportunities</a>
-      <a href="login.html" class="text-[#9a9a9a] hover:text-white">Login</a>
-    </nav>
-    <button onclick="signOut()" id="signout-btn" style="display:none;background:transparent;border:1px solid #2a2a2a;color:#9a9a9a;padding:0.4rem 1rem;border-radius:0.375rem;font-size:0.875rem;cursor:pointer;">Sign Out</button>
+<nav class="topbar">
+  <div class="logo">GrantAgent <span>Africa</span></div>
+  <div class="topbar-links">
+    <a href="index.html">Home</a>
+    <a href="login.html">Login</a>
+    <a href="opportunities.html">Grants</a>
   </div>
-</header>
+</nav>
 
-<section class="border-b border-[#2a2a2a]">
-  <div class="mx-auto max-w-3xl px-6 py-12 text-center">
-    <p class="text-xs uppercase tracking-[0.22em] text-gold">Get started — free</p>
-    <h1 class="mt-3 font-serif text-4xl md:text-5xl">Register your organisation</h1>
-    <p class="mt-3 text-[#9a9a9a]">Fill in your details below to get sector-matched grant and job alerts.</p>
+<div class="hero">
+  <h1>Create Your Account</h1>
+  <p>Select your account type to get started with grant discovery</p>
+</div>
+
+<div class="main">
+  <div class="card">
+
+    <!-- Tab switcher — account types -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('startup')">
+        <span class="tab-icon">🚀</span>Startup / Business
+      </button>
+      <button class="tab-btn" onclick="switchTab('individual')">
+        <span class="tab-icon">👤</span>Individual Founder
+      </button>
+      <button class="tab-btn" onclick="switchTab('organisation')">
+        <span class="tab-icon">🏢</span>Organisation / NGO
+      </button>
+      <button class="tab-btn" onclick="switchTab('university')">
+        <span class="tab-icon">🎓</span>University / Research
+      </button>
+    </div>
+
+    <!-- Startup/Business -->
+    <div class="form-section active" id="tab-startup">
+      <div class="section-header">
+        <div class="section-title">🚀 Startup / Business Owner</div>
+        <div class="section-desc">Register as a startup founder to discover grants for your business</div>
+      </div>
+      <form onsubmit="handleRegister(event,'startup')">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="First name" required/>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Last name" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Business / Startup Name</label>
+          <input type="text" placeholder="Name of your startup or business" required/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Country</label>
+            <select required>
+              <option value="">Select country</option>
+              <option>Kenya</option><option>Uganda</option><option>Tanzania</option>
+              <option>Rwanda</option><option>Ethiopia</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Business Sector</label>
+            <select required>
+              <option value="">Select sector</option>
+              <option>Agriculture / Agritech</option>
+              <option>Fintech / Financial Services</option>
+              <option>Health / Medtech</option>
+              <option>Education / Edtech</option>
+              <option>Tech / Software</option>
+              <option>Climate / Cleantech</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="business@example.com" required/>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="Create a strong password" required minlength="8"/>
+        </div>
+        <button type="submit" class="btn">Create Startup Account →</button>
+      </form>
+    </div>
+
+    <!-- Individual Founder -->
+    <div class="form-section" id="tab-individual">
+      <div class="section-header">
+        <div class="section-title">👤 Individual Founder</div>
+        <div class="section-desc">For solo entrepreneurs and individual grant applicants</div>
+      </div>
+      <form onsubmit="handleRegister(event,'individual')">
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="First name" required/></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Last name" required/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Country</label>
+            <select required>
+              <option value="">Select country</option>
+              <option>Kenya</option><option>Uganda</option><option>Tanzania</option>
+              <option>Rwanda</option><option>Ethiopia</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Area of Focus</label>
+            <select required>
+              <option value="">Select focus area</option>
+              <option>Tech / Innovation</option>
+              <option>Social Enterprise</option>
+              <option>Creative Industries</option>
+              <option>Research</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.com" required/></div>
+        <div class="form-group"><label>Password</label><input type="password" placeholder="Create a strong password" required minlength="8"/></div>
+        <button type="submit" class="btn">Create Individual Account →</button>
+      </form>
+    </div>
+
+    <!-- Organisation / NGO -->
+    <div class="form-section" id="tab-organisation">
+      <div class="section-header">
+        <div class="section-title">🏢 Organisation / NGO</div>
+        <div class="section-desc">For registered organisations, companies, and NGOs seeking grants</div>
+      </div>
+      <form onsubmit="handleRegister(event,'organisation')">
+        <div class="form-group"><label>Organisation Name</label><input type="text" placeholder="Official organisation name" required/></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Organisation Type</label>
+            <select required>
+              <option value="">Select type</option>
+              <option>NGO / Non-profit</option>
+              <option>Social Enterprise</option>
+              <option>Community Group</option>
+              <option>Private Company</option>
+              <option>Cooperative</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Country of Registration</label>
+            <select required>
+              <option value="">Select country</option>
+              <option>Kenya</option><option>Uganda</option><option>Tanzania</option>
+              <option>Rwanda</option><option>Ethiopia</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Registration Number</label><input type="text" placeholder="Official registration number"/></div>
+        <div class="form-group"><label>Contact Email</label><input type="email" placeholder="contact@organisation.org" required/></div>
+        <div class="form-group"><label>Password</label><input type="password" placeholder="Create a strong password" required minlength="8"/></div>
+        <button type="submit" class="btn">Create Organisation Account →</button>
+      </form>
+    </div>
+
+    <!-- University / Research -->
+    <div class="form-section" id="tab-university">
+      <div class="section-header">
+        <div class="section-title">🎓 University / Research Institution</div>
+        <div class="section-desc">For academic institutions and research groups applying for grants</div>
+      </div>
+      <form onsubmit="handleRegister(event,'university')">
+        <div class="form-group"><label>Institution Name</label><input type="text" placeholder="University or research institution name" required/></div>
+        <div class="form-row">
+          <div class="form-group"><label>Department</label><input type="text" placeholder="e.g. Computer Science"/></div>
+          <div class="form-group">
+            <label>Country</label>
+            <select required>
+              <option value="">Select country</option>
+              <option>Kenya</option><option>Uganda</option><option>Tanzania</option>
+              <option>Rwanda</option><option>Ethiopia</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Researcher / Contact Name</label><input type="text" placeholder="Principal researcher or contact person" required/></div>
+        <div class="form-group"><label>Institutional Email</label><input type="email" placeholder="researcher@university.ac.ke" required/></div>
+        <div class="form-group"><label>Password</label><input type="password" placeholder="Create a strong password" required minlength="8"/></div>
+        <button type="submit" class="btn">Create Institutional Account →</button>
+      </form>
+    </div>
+
+    <div class="alt-link">
+      Already have an account? <a href="login.html">Log in here</a>
+    </div>
   </div>
-</section>
+</div>
 
-<section class="mx-auto max-w-xl px-6 py-10">
-  <div class="rounded-2xl border border-[#2a2a2a] bg-card p-8">
-    <div class="field">
-      <label>Organisation name *</label>
-      <input id="org" type="text" placeholder="e.g. Greenlight Solutions" />
-    </div>
-    <div class="field">
-      <label>Email address *</label>
-      <input id="email" type="email" placeholder="you@example.com" />
-    </div>
-    <div class="field">
-      <label>Country *</label>
-      <select id="country">
-        <option value="">Select country</option>
-        <option>Kenya</option>
-        <option>Uganda</option>
-        <option>Tanzania</option>
-        <option>Rwanda</option>
-        <option>Ethiopia</option>
-        <option>Nigeria</option>
-        <option>Ghana</option>
-        <option>South Africa</option>
-        <option>Other</option>
-      </select>
-    </div>
-    <div class="field">
-      <label>Sector *</label>
-      <select id="sector">
-        <option value="">Select sector</option>
-        <option>Agritech</option>
-        <option>Fintech</option>
-        <option>Health</option>
-        <option>Education</option>
-        <option>Climate & Energy</option>
-        <option>NGO / Non-profit</option>
-        <option>Technology</option>
-        <option>Other</option>
-      </select>
-    </div>
-    <div class="field">
-      <label>Stage of operation *</label>
-      <select id="stage">
-        <option value="">Select stage</option>
-        <option>Idea / Pre-revenue</option>
-        <option>Early stage (0–2 years)</option>
-        <option>Growth stage (2–5 years)</option>
-        <option>Established (5+ years)</option>
-      </select>
-    </div>
-    <div class="field">
-      <label>Password *</label>
-      <input id="password" type="password" placeholder="Create a password" />
-    </div>
-
-    <div id="err" class="err"></div>
-
-    <button onclick="register()" class="btn-primary w-full rounded-lg py-3 font-semibold mt-2">Register free →</button>
-
-    <p class="mt-4 text-center text-xs text-[#9a9a9a]">Already have an account? <a href="login.html" class="text-gold underline">Sign in</a></p>
-  </div>
-</section>
-
-<footer class="mt-24 border-t border-[#2a2a2a]">
-  <div class="mx-auto grid max-w-7xl gap-6 px-6 py-10 text-sm text-[#9a9a9a] md:grid-cols-2">
-    <div>
-      <div class="font-serif text-lg text-white">Grant<span class="text-gold">Agent</span> Africa</div>
-      <p class="mt-2 max-w-md">Verified grants and jobs for East African startups.</p>
-    </div>
-    <div class="md:text-right">© 2026 GrantAgent Africa.</div>
-  </div>
-</footer>
+<footer>GrantAgent Africa · Africa Nazarene University · Mugisha Rachel · 25J01ABT014</footer>
 
 <script>
-const SESSION_KEY = 'ga_session';
-const USERS_KEY = 'ga_users';
-
-function register() {
-  const org      = document.getElementById('org').value.trim();
-  const email    = document.getElementById('email').value.trim();
-  const country  = document.getElementById('country').value;
-  const sector   = document.getElementById('sector').value;
-  const stage    = document.getElementById('stage').value;
-  const password = document.getElementById('password').value;
-  const err      = document.getElementById('err');
-
-  err.style.display = 'none';
-
-  if (!org || !email || !country || !sector || !stage || !password) {
-    err.textContent = 'Please fill in all fields.';
-    err.style.display = 'block';
-    return;
-  }
-  if (password.length < 6) {
-    err.textContent = 'Password must be at least 6 characters.';
-    err.style.display = 'block';
-    return;
-  }
-
-  const users = JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
-  if (users[email]) {
-    err.textContent = 'An account with this email already exists. Please sign in.';
-    err.style.display = 'block';
-    return;
-  }
-
-  users[email] = { org, country, sector, stage, password: btoa(password) };
-  localStorage.setItem(USERS_KEY, JSON.stringify(users));
-  localStorage.setItem(SESSION_KEY, JSON.stringify({ email, org, country, sector, stage, time: Date.now() }));
-
-  window.location.href = 'index.html';
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
 }
-
-function signOut() {
-  localStorage.removeItem(SESSION_KEY);
+function handleRegister(e, type) {
+  e.preventDefault();
+  alert('Account created successfully! Welcome to GrantAgent Africa.\nRedirecting to login...');
   window.location.href = 'login.html';
 }
-
-(function() {
-  const s = localStorage.getItem(SESSION_KEY);
-  if (s) {
-    const user = JSON.parse(s);
-    document.addEventListener('DOMContentLoaded', function() {
-      document.getElementById('signout-btn').style.display = 'block';
-      const nav = document.getElementById('nav');
-      if (nav && user.org) {
-        const badge = document.createElement('span');
-        badge.style.cssText = 'font-size:0.75rem;color:#c9a961;border:1px solid #2a2a2a;padding:0.3rem 0.75rem;border-radius:9999px;';
-        badge.textContent = '👋 ' + user.org;
-        nav.appendChild(badge);
-      }
-    });
-  }
-})();
 </script>
-
-</body></html>
+</body>
+</html>
