@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GrantAgent Africa — Staff Portal</title>
+<style>
+  :root{--bg:#0a0a0a;--bg2:#141414;--gold:#C9A961;--gold2:#8B6914;--white:#ffffff;--gray:#606060;--border:#2A2A2A;--red:#C94040;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--white);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;}
+  .topbar{background:var(--bg2);border-bottom:2px solid var(--red);padding:14px 32px;display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-size:1.3rem;font-weight:800;color:var(--white);}
+  .logo span{color:var(--gold);}
+  .secure-badge{background:#2a0000;border:1px solid var(--red);color:var(--red);padding:4px 10px;border-radius:4px;font-size:.75rem;font-weight:700;letter-spacing:.5px;}
+  .main{flex:1;display:flex;justify-content:center;align-items:center;padding:40px 20px;}
+  .card{background:var(--bg2);border:1px solid #300;border-top:3px solid var(--red);border-radius:8px;padding:40px;width:100%;max-width:420px;}
+  .shield{text-align:center;font-size:2.5rem;margin-bottom:16px;}
+  .card-title{font-size:1.3rem;font-weight:700;color:var(--white);text-align:center;margin-bottom:4px;}
+  .card-sub{font-size:.82rem;color:var(--gray);text-align:center;margin-bottom:28px;}
+  .warning-box{background:#1a0000;border:1px solid #500;border-radius:6px;padding:12px;font-size:.8rem;color:#ff9999;margin-bottom:24px;}
+  .form-group{margin-bottom:18px;}
+  label{display:block;font-size:.83rem;color:#bbb;margin-bottom:5px;}
+  input{width:100%;padding:12px 14px;background:#060606;border:1px solid var(--border);border-radius:6px;color:var(--white);font-size:.93rem;transition:border-color .2s;}
+  input:focus{outline:none;border-color:var(--red);}
+  .btn{width:100%;padding:14px;background:#8B0000;color:var(--white);font-weight:700;font-size:.95rem;border:none;border-radius:6px;cursor:pointer;transition:background .2s;margin-top:4px;}
+  .btn:hover{background:#a30000;}
+  .back-link{text-align:center;margin-top:20px;font-size:.82rem;}
+  .back-link a{color:var(--gray);text-decoration:none;}
+  .back-link a:hover{color:var(--gold);}
+  .footer{text-align:center;padding:16px;color:var(--gray);font-size:.72rem;border-top:1px solid #200;}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="logo">GrantAgent <span>Africa</span> — Staff Portal</div>
+  <div class="secure-badge">🔒 RESTRICTED ACCESS</div>
+</nav>
+
+<div class="main">
+  <div class="card">
+    <div class="shield">🛡️</div>
+    <div class="card-title">Staff / Administrator Access</div>
+    <div class="card-sub">This portal is for authorised staff members only</div>
+
+    <div class="warning-box">
+      ⚠️ This is a restricted area. Unauthorised access attempts are logged.
+      If you are a startup founder, please use the <a href="login.html" style="color:var(--gold)">founder login page</a>.
+    </div>
+
+    <form id="adminForm" onsubmit="handleAdminLogin(event)">
+      <div class="form-group">
+        <label for="staff-id">Staff ID</label>
+        <input type="text" id="staff-id" placeholder="Enter your staff ID" required autocomplete="off"/>
+      </div>
+      <div class="form-group">
+        <label for="admin-password">Password</label>
+        <input type="password" id="admin-password" placeholder="Enter admin password" required autocomplete="new-password"/>
+      </div>
+      <div class="form-group">
+        <label for="access-code">2FA / Access Code</label>
+        <input type="text" id="access-code" placeholder="6-digit access code" maxlength="6" required/>
+      </div>
+      <button type="submit" class="btn">🔐 Secure Login</button>
+    </form>
+
+    <div class="back-link">
+      <a href="login.html">← Back to founder login</a>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  GrantAgent Africa Staff Portal · Access is monitored and logged · Africa Nazarene University
+</div>
+
+<script>
+function handleAdminLogin(e) {
+  e.preventDefault();
+  const staffId = document.getElementById('staff-id').value;
+  const pass = document.getElementById('admin-password').value;
+  const code = document.getElementById('access-code').value;
+  // Demo credentials: staff001 / Admin@2026 / 123456
+  if (staffId === 'staff001' && pass === 'Admin@2026' && code === '123456') {
+    alert('Authentication successful. Welcome, Administrator.');
+    window.location.href = 'admin-dashboard.html';
+  } else {
+    alert('Invalid credentials. Access denied. This attempt has been logged.');
+  }
+}
+</script>
+</body>
+</html>
