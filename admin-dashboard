@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GrantAgent Africa — Admin Dashboard</title>
+<style>
+  :root{--bg:#0a0a0a;--bg2:#141414;--bg3:#1C1C1C;--gold:#C9A961;--gold2:#8B6914;--white:#ffffff;--gray:#606060;--border:#2A2A2A;--red:#C94040;--green:#4CAF50;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--white);font-family:'Segoe UI',system-ui,sans-serif;display:flex;min-height:100vh;}
+  /* Sidebar */
+  .sidebar{width:240px;background:var(--bg2);border-right:1px solid var(--border);padding:0;flex-shrink:0;display:flex;flex-direction:column;}
+  .sidebar-logo{padding:20px 24px;border-bottom:1px solid var(--border);font-size:1.1rem;font-weight:800;color:var(--gold);}
+  .sidebar-logo span{color:var(--white);font-weight:300;font-size:.8rem;display:block;margin-top:2px;}
+  .admin-badge{background:#2a0000;border:1px solid var(--red);color:var(--red);padding:3px 8px;border-radius:3px;font-size:.7rem;font-weight:700;display:inline-block;margin-top:6px;}
+  .sidebar-nav{flex:1;padding:16px 0;}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:11px 24px;color:var(--gray);text-decoration:none;font-size:.88rem;cursor:pointer;transition:all .2s;border-left:3px solid transparent;}
+  .nav-item:hover{background:#1a1a1a;color:var(--white);border-left-color:var(--gold);}
+  .nav-item.active{background:#1a1200;color:var(--gold);border-left-color:var(--gold);font-weight:600;}
+  .nav-icon{font-size:1rem;width:20px;text-align:center;}
+  .sidebar-footer{padding:16px 24px;border-top:1px solid var(--border);font-size:.77rem;color:var(--gray);}
+  .logout-btn{color:var(--red);text-decoration:none;font-size:.82rem;cursor:pointer;}
+  /* Main content */
+  .main{flex:1;overflow:auto;}
+  .topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:16px 32px;display:flex;align-items:center;justify-content:space-between;}
+  .page-title{font-size:1.1rem;font-weight:700;color:var(--white);}
+  .admin-info{font-size:.82rem;color:var(--gray);}
+  .admin-info strong{color:var(--gold);}
+  .content{padding:32px;}
+  /* Stats row */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:32px;}
+  .stat-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:20px;border-top:3px solid var(--gold);}
+  .stat-label{font-size:.78rem;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;}
+  .stat-value{font-size:2rem;font-weight:800;color:var(--gold);margin:6px 0 2px;}
+  .stat-sub{font-size:.75rem;color:var(--gray);}
+  /* Section headers */
+  .section-title{font-size:1rem;font-weight:700;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+  /* Table */
+  .table-wrap{background:var(--bg3);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:32px;}
+  table{width:100%;border-collapse:collapse;font-size:.85rem;}
+  thead tr{background:#1a1200;}
+  th{padding:12px 16px;text-align:left;color:var(--gold);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;}
+  td{padding:12px 16px;border-top:1px solid var(--border);color:#ccc;}
+  tr:hover td{background:#1a1a1a;}
+  .badge{padding:3px 8px;border-radius:4px;font-size:.72rem;font-weight:700;}
+  .badge-pending{background:#2a1800;color:#FFB347;border:1px solid #664;}.badge-approved{background:#0a2a0a;color:var(--green);border:1px solid #264;}.badge-expired{background:#2a0000;color:var(--red);border:1px solid #422;}
+  .action-btn{padding:4px 10px;border-radius:4px;font-size:.75rem;border:none;cursor:pointer;font-weight:600;}
+  .btn-approve{background:var(--green);color:#000;}.btn-reject{background:var(--red);color:#fff;margin-left:4px;}
+  .add-grant-form{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:24px;margin-bottom:32px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:600px){.form-row{grid-template-columns:1fr;}}
+  .form-group{margin-bottom:14px;}
+  label{display:block;font-size:.8rem;color:#bbb;margin-bottom:4px;}
+  input,select,textarea{width:100%;padding:10px 12px;background:#0a0a0a;border:1px solid var(--border);border-radius:5px;color:var(--white);font-size:.88rem;font-family:inherit;}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);}
+  .btn-submit{padding:11px 24px;background:var(--gold);color:#111;font-weight:700;font-size:.9rem;border:none;border-radius:6px;cursor:pointer;}
+  .btn-submit:hover{background:var(--gold2);color:#fff;}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <div class="sidebar-logo">
+    GrantAgent Africa
+    <span>Administration Panel</span>
+    <div class="admin-badge">🔒 ADMIN</div>
+  </div>
+  <nav class="sidebar-nav">
+    <a class="nav-item active" onclick="showSection('dashboard')"><span class="nav-icon">📊</span>Dashboard</a>
+    <a class="nav-item" onclick="showSection('pending')"><span class="nav-icon">📋</span>Pending Grants</a>
+    <a class="nav-item" onclick="showSection('add')"><span class="nav-icon">➕</span>Add Grant</a>
+    <a class="nav-item" onclick="showSection('users')"><span class="nav-icon">👥</span>All Users</a>
+    <a class="nav-item" onclick="showSection('expired')"><span class="nav-icon">⏰</span>Expired Listings</a>
+  </nav>
+  <div class="sidebar-footer">
+    <strong style="color:var(--white);font-size:.82rem;">Admin User</strong><br>
+    staff001@grantaf.org<br><br>
+    <a class="logout-btn" href="admin-login.html" onclick="return confirm('Log out?')">🚪 Log Out</a>
+  </div>
+</div>
+
+<!-- Main -->
+<div class="main">
+  <div class="topbar">
+    <div class="page-title" id="pageTitle">📊 Admin Dashboard</div>
+    <div class="admin-info">Logged in as <strong>Admin Staff</strong> · <span id="current-time"></span></div>
+  </div>
+
+  <div class="content">
+
+    <!-- Dashboard section -->
+    <div id="section-dashboard">
+      <div class="stats">
+        <div class="stat-card"><div class="stat-label">Total Grants Listed</div><div class="stat-value">47</div><div class="stat-sub">12 added this month</div></div>
+        <div class="stat-card"><div class="stat-label">Pending Review</div><div class="stat-value" style="color:#FFB347;">8</div><div class="stat-sub">Awaiting admin approval</div></div>
+        <div class="stat-card"><div class="stat-label">Registered Users</div><div class="stat-value">134</div><div class="stat-sub">+23 this month</div></div>
+        <div class="stat-card"><div class="stat-label">Expiring Soon</div><div class="stat-value" style="color:var(--red);">5</div><div class="stat-sub">Within 7 days</div></div>
+      </div>
+
+      <div class="section-title">📋 Recent Grant Activity</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Grant Name</th><th>Organisation</th><th>Amount</th><th>Deadline</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td>Tony Elumelu Entrepreneurship Programme</td><td>TEF</td><td>$5,000</td><td>31 Jan 2027</td><td><span class="badge badge-approved">Approved</span></td><td><button class="action-btn btn-reject" onclick="alert('Grant removed.')">Remove</button></td></tr>
+            <tr><td>GSMA Innovation Fund — AgriTech</td><td>GSMA</td><td>$50,000</td><td>28 Feb 2027</td><td><span class="badge badge-pending">Pending</span></td><td><button class="action-btn btn-approve" onclick="approveGrant(this)">Approve</button><button class="action-btn btn-reject" onclick="rejectGrant(this)">Reject</button></td></tr>
+            <tr><td>Africa Development Bank SME Fund</td><td>AfDB</td><td>$25,000</td><td>15 Dec 2026</td><td><span class="badge badge-expired">Expired</span></td><td><button class="action-btn btn-reject" onclick="alert('Listing removed.')">Remove</button></td></tr>
+            <tr><td>MasterCard Foundation Scholars Program</td><td>MasterCard</td><td>Varies</td><td>30 Mar 2027</td><td><span class="badge badge-pending">Pending</span></td><td><button class="action-btn btn-approve" onclick="approveGrant(this)">Approve</button><button class="action-btn btn-reject" onclick="rejectGrant(this)">Reject</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Add Grant section -->
+    <div id="section-add" style="display:none;">
+      <div class="section-title">➕ Add New Grant Listing</div>
+      <div class="add-grant-form">
+        <form onsubmit="addGrant(event)">
+          <div class="form-row">
+            <div class="form-group"><label>Grant Name</label><input type="text" placeholder="Official grant name" required/></div>
+            <div class="form-group"><label>Grant Organisation</label><input type="text" placeholder="Funder / organisation name" required/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Amount (USD)</label><input type="text" placeholder="e.g. 5000 or Varies"/></div>
+            <div class="form-group"><label>Application Deadline</label><input type="date" required/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Sector</label>
+              <select>
+                <option>All Sectors</option><option>Agriculture / Agritech</option>
+                <option>Fintech</option><option>Health</option><option>Education</option>
+                <option>Tech / Software</option><option>Climate</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Eligible Countries</label>
+              <select>
+                <option>All East Africa</option><option>Kenya only</option>
+                <option>Uganda only</option><option>Tanzania only</option>
+                <option>All Africa</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label>Grant Description</label><textarea rows="3" placeholder="Brief description of this grant and what it funds..."></textarea></div>
+          <div class="form-group"><label>Application URL</label><input type="url" placeholder="https://..."/></div>
+          <div class="form-group"><label>Source URL (where data was scanned from)</label><input type="url" placeholder="https://..."/></div>
+          <button type="submit" class="btn-submit">➕ Add Grant for Review</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Users section -->
+    <div id="section-users" style="display:none;">
+      <div class="section-title">👥 All Registered Users</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Account Type</th><th>Country</th><th>Registered</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Amara Osei</td><td>amara@techstartup.ke</td><td>Startup</td><td>Kenya</td><td>Nov 2026</td><td><button class="action-btn btn-reject" onclick="alert('User suspended.')">Suspend</button></td></tr>
+            <tr><td>2</td><td>Grace Namukasa</td><td>grace@ngo.ug</td><td>NGO</td><td>Uganda</td><td>Oct 2026</td><td><button class="action-btn btn-reject" onclick="alert('User suspended.')">Suspend</button></td></tr>
+            <tr><td>3</td><td>Mugisha Rachel</td><td>mugisharachel30@gmail.com</td><td>Startup</td><td>Kenya</td><td>Sep 2026</td><td><button class="action-btn btn-reject" onclick="alert('User suspended.')">Suspend</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Pending section -->
+    <div id="section-pending" style="display:none;">
+      <div class="section-title">📋 Grants Pending Review</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Grant Name</th><th>Organisation</th><th>Scanned Date</th><th>Deadline</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td>GSMA Innovation Fund</td><td>GSMA</td><td>27 Nov 2026</td><td>28 Feb 2027</td><td><button class="action-btn btn-approve" onclick="approveGrant(this)">Approve</button><button class="action-btn btn-reject" onclick="rejectGrant(this)">Reject</button></td></tr>
+            <tr><td>MasterCard Foundation Scholars</td><td>MasterCard</td><td>26 Nov 2026</td><td>30 Mar 2027</td><td><button class="action-btn btn-approve" onclick="approveGrant(this)">Approve</button><button class="action-btn btn-reject" onclick="rejectGrant(this)">Reject</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Expired section -->
+    <div id="section-expired" style="display:none;">
+      <div class="section-title">⏰ Expired Grant Listings</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Grant Name</th><th>Organisation</th><th>Expired On</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td>Africa Development Bank SME Fund</td><td>AfDB</td><td>15 Dec 2026</td><td><button class="action-btn btn-reject" onclick="alert('Removed from listings.')">Remove</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function showSection(name) {
+  document.querySelectorAll('[id^="section-"]').forEach(s => s.style.display='none');
+  document.getElementById('section-' + name).style.display = 'block';
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  const titles = {dashboard:'📊 Admin Dashboard',pending:'📋 Pending Grants',add:'➕ Add Grant',users:'👥 All Users',expired:'⏰ Expired Listings'};
+  document.getElementById('pageTitle').textContent = titles[name] || '';
+}
+function approveGrant(btn) {
+  const row = btn.closest('tr');
+  row.querySelector('td:nth-child(5)').innerHTML = '<span class="badge badge-approved">Approved</span>';
+  btn.closest('.action-btn').remove();
+  alert('Grant approved and published to the platform.');
+}
+function rejectGrant(btn) {
+  if(confirm('Reject and remove this grant?')) btn.closest('tr').remove();
+}
+function addGrant(e) {
+  e.preventDefault();
+  alert('Grant added to pending queue for review.');
+  e.target.reset();
+}
+// Clock
+function updateTime() {
+  document.getElementById('current-time').textContent = new Date().toLocaleString('en-KE',{timeZone:'Africa/Nairobi',hour12:false,hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'});
+}
+updateTime(); setInterval(updateTime, 60000);
+</script>
+</body>
+</html>
