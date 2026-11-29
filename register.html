@@ -32,12 +32,11 @@
   @media(max-width:500px){.form-row{grid-template-columns:1fr;}}
   .form-group{margin-bottom:16px;}
   label{display:block;font-size:.83rem;color:#ccc;margin-bottom:5px;font-weight:500;}
-  input,select,textarea{width:100%;padding:11px 14px;background:#0d0d0d;border:1px solid var(--border);border-radius:6px;color:var(--white);font-size:.93rem;transition:border-color .2s;font-family:inherit;}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);}
+  input,select{width:100%;padding:11px 14px;background:#0d0d0d;border:1px solid var(--border);border-radius:6px;color:var(--white);font-size:.93rem;transition:border-color .2s;font-family:inherit;}
+  input:focus,select:focus{outline:none;border-color:var(--gold);}
   select option{background:#1C1C1C;}
   .btn{width:100%;padding:13px;background:var(--gold);color:#111;font-weight:700;font-size:.97rem;border:none;border-radius:6px;cursor:pointer;transition:background .2s;margin-top:4px;}
   .btn:hover{background:var(--gold2);color:#fff;}
-  .err{color:#ff6b6b;font-size:.82rem;margin-bottom:10px;display:none;padding:8px 12px;background:#2a0000;border-radius:4px;}
   .alt-link{text-align:center;margin-top:18px;font-size:.85rem;color:var(--gray);}
   .alt-link a{color:var(--gold);text-decoration:none;font-weight:600;}
   footer{text-align:center;padding:16px;color:var(--gray);font-size:.75rem;border-top:1px solid var(--border);}
@@ -69,87 +68,91 @@
       <button class="tab-btn" onclick="switchTab('university',this)"><span class="tab-icon">🎓</span>University</button>
     </div>
 
-    <!-- ── Startup ── -->
+    <!-- STARTUP — form action sends to index.html on submit -->
     <div class="form-section active" id="tab-startup">
       <div class="section-header">
         <div class="section-title">🚀 Startup / Business Owner</div>
         <div class="section-desc">Register as a startup founder to discover grants for your business</div>
       </div>
-      <div id="err-startup" class="err">Please fill in all required fields.</div>
-      <div class="form-row">
-        <div class="form-group"><label>First Name *</label><input type="text" id="s-fname" placeholder="First name"/></div>
-        <div class="form-group"><label>Last Name *</label><input type="text" id="s-lname" placeholder="Last name"/></div>
-      </div>
-      <div class="form-group"><label>Business / Startup Name *</label><input type="text" id="s-biz" placeholder="Name of your startup or business"/></div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Country *</label>
-          <select id="s-country"><option value="">Select country</option><option>Kenya</option><option>Uganda</option><option>Tanzania</option><option>Rwanda</option><option>Ethiopia</option><option>Other</option></select>
+      <form action="index.html" method="GET">
+        <div class="form-row">
+          <div class="form-group"><label>First Name *</label><input type="text" name="fname" placeholder="First name" required/></div>
+          <div class="form-group"><label>Last Name *</label><input type="text" name="lname" placeholder="Last name" required/></div>
         </div>
-        <div class="form-group">
-          <label>Business Sector *</label>
-          <select id="s-sector"><option value="">Select sector</option><option>Agriculture / Agritech</option><option>Fintech / Financial Services</option><option>Health / Medtech</option><option>Education / Edtech</option><option>Tech / Software</option><option>Climate / Cleantech</option><option>Other</option></select>
+        <div class="form-group"><label>Business / Startup Name *</label><input type="text" name="biz" placeholder="Name of your startup or business" required/></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Country *</label>
+            <select name="country" required><option value="">Select country</option><option>Kenya</option><option>Uganda</option><option>Tanzania</option><option>Rwanda</option><option>Ethiopia</option><option>Other</option></select>
+          </div>
+          <div class="form-group">
+            <label>Business Sector *</label>
+            <select name="sector" required><option value="">Select sector</option><option>Agriculture / Agritech</option><option>Fintech / Financial Services</option><option>Health / Medtech</option><option>Education / Edtech</option><option>Tech / Software</option><option>Climate / Cleantech</option><option>Other</option></select>
+          </div>
         </div>
-      </div>
-      <div class="form-group"><label>Email Address *</label><input type="email" id="s-email" placeholder="business@example.com"/></div>
-      <div class="form-group"><label>Password *</label><input type="password" id="s-pass" placeholder="Create a strong password"/></div>
-      <button class="btn" onclick="doRegister('startup')">Create Startup Account →</button>
+        <div class="form-group"><label>Email Address *</label><input type="email" name="email" placeholder="business@example.com" required/></div>
+        <div class="form-group"><label>Password *</label><input type="password" name="password" placeholder="Create a strong password" required minlength="6"/></div>
+        <button type="submit" class="btn">Create Startup Account →</button>
+      </form>
     </div>
 
-    <!-- ── Individual ── -->
+    <!-- INDIVIDUAL -->
     <div class="form-section" id="tab-individual">
       <div class="section-header">
         <div class="section-title">👤 Individual Founder</div>
         <div class="section-desc">For solo entrepreneurs and individual grant applicants</div>
       </div>
-      <div id="err-individual" class="err">Please fill in all required fields.</div>
-      <div class="form-row">
-        <div class="form-group"><label>First Name *</label><input type="text" id="i-fname" placeholder="First name"/></div>
-        <div class="form-group"><label>Last Name *</label><input type="text" id="i-lname" placeholder="Last name"/></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>Country *</label><select id="i-country"><option value="">Select country</option><option>Kenya</option><option>Uganda</option><option>Tanzania</option><option>Rwanda</option><option>Ethiopia</option><option>Other</option></select></div>
-        <div class="form-group"><label>Area of Focus *</label><select id="i-focus"><option value="">Select focus area</option><option>Tech / Innovation</option><option>Social Enterprise</option><option>Creative Industries</option><option>Research</option><option>Other</option></select></div>
-      </div>
-      <div class="form-group"><label>Email Address *</label><input type="email" id="i-email" placeholder="you@example.com"/></div>
-      <div class="form-group"><label>Password *</label><input type="password" id="i-pass" placeholder="Create a strong password"/></div>
-      <button class="btn" onclick="doRegister('individual')">Create Individual Account →</button>
+      <form action="index.html" method="GET">
+        <div class="form-row">
+          <div class="form-group"><label>First Name *</label><input type="text" name="fname" placeholder="First name" required/></div>
+          <div class="form-group"><label>Last Name *</label><input type="text" name="lname" placeholder="Last name" required/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Country *</label><select name="country" required><option value="">Select country</option><option>Kenya</option><option>Uganda</option><option>Tanzania</option><option>Rwanda</option><option>Ethiopia</option><option>Other</option></select></div>
+          <div class="form-group"><label>Area of Focus *</label><select name="focus" required><option value="">Select focus area</option><option>Tech / Innovation</option><option>Social Enterprise</option><option>Creative Industries</option><option>Research</option><option>Other</option></select></div>
+        </div>
+        <div class="form-group"><label>Email Address *</label><input type="email" name="email" placeholder="you@example.com" required/></div>
+        <div class="form-group"><label>Password *</label><input type="password" name="password" placeholder="Create a strong password" required minlength="6"/></div>
+        <button type="submit" class="btn">Create Individual Account →</button>
+      </form>
     </div>
 
-    <!-- ── Organisation ── -->
+    <!-- ORGANISATION -->
     <div class="form-section" id="tab-organisation">
       <div class="section-header">
         <div class="section-title">🏢 Organisation / NGO</div>
         <div class="section-desc">For registered organisations, companies, and NGOs seeking grants</div>
       </div>
-      <div id="err-organisation" class="err">Please fill in all required fields.</div>
-      <div class="form-group"><label>Organisation Name *</label><input type="text" id="o-name" placeholder="Official organisation name"/></div>
-      <div class="form-row">
-        <div class="form-group"><label>Organisation Type *</label><select id="o-type"><option value="">Select type</option><option>NGO / Non-profit</option><option>Social Enterprise</option><option>Community Group</option><option>Private Company</option><option>Cooperative</option></select></div>
-        <div class="form-group"><label>Country *</label><select id="o-country"><option value="">Select country</option><option>Kenya</option><option>Uganda</option><option>Tanzania</option><option>Rwanda</option><option>Ethiopia</option><option>Other</option></select></div>
-      </div>
-      <div class="form-group"><label>Registration Number</label><input type="text" id="o-reg" placeholder="Official registration number"/></div>
-      <div class="form-group"><label>Contact Email *</label><input type="email" id="o-email" placeholder="contact@organisation.org"/></div>
-      <div class="form-group"><label>Password *</label><input type="password" id="o-pass" placeholder="Create a strong password"/></div>
-      <button class="btn" onclick="doRegister('organisation')">Create Organisation Account →</button>
+      <form action="index.html" method="GET">
+        <div class="form-group"><label>Organisation Name *</label><input type="text" name="orgname" placeholder="Official organisation name" required/></div>
+        <div class="form-row">
+          <div class="form-group"><label>Organisation Type *</label><select name="orgtype" required><option value="">Select type</option><option>NGO / Non-profit</option><option>Social Enterprise</option><option>Community Group</option><option>Private Company</option><option>Cooperative</option></select></div>
+          <div class="form-group"><label>Country *</label><select name="country" required><option value="">Select country</option><option>Kenya</option><option>Uganda</option><option>Tanzania</option><option>Rwanda</option><option>Ethiopia</option><option>Other</option></select></div>
+        </div>
+        <div class="form-group"><label>Registration Number</label><input type="text" name="regno" placeholder="Official registration number"/></div>
+        <div class="form-group"><label>Contact Email *</label><input type="email" name="email" placeholder="contact@organisation.org" required/></div>
+        <div class="form-group"><label>Password *</label><input type="password" name="password" placeholder="Create a strong password" required minlength="6"/></div>
+        <button type="submit" class="btn">Create Organisation Account →</button>
+      </form>
     </div>
 
-    <!-- ── University ── -->
+    <!-- UNIVERSITY -->
     <div class="form-section" id="tab-university">
       <div class="section-header">
         <div class="section-title">🎓 University / Research Institution</div>
         <div class="section-desc">For academic institutions and research groups applying for grants</div>
       </div>
-      <div id="err-university" class="err">Please fill in all required fields.</div>
-      <div class="form-group"><label>Institution Name *</label><input type="text" id="u-name" placeholder="University or research institution name"/></div>
-      <div class="form-row">
-        <div class="form-group"><label>Department</label><input type="text" id="u-dept" placeholder="e.g. Computer Science"/></div>
-        <div class="form-group"><label>Country *</label><select id="u-country"><option value="">Select country</option><option>Kenya</option><option>Uganda</option><option>Tanzania</option><option>Rwanda</option><option>Ethiopia</option><option>Other</option></select></div>
-      </div>
-      <div class="form-group"><label>Researcher / Contact Name *</label><input type="text" id="u-contact" placeholder="Principal researcher or contact person"/></div>
-      <div class="form-group"><label>Institutional Email *</label><input type="email" id="u-email" placeholder="researcher@university.ac.ke"/></div>
-      <div class="form-group"><label>Password *</label><input type="password" id="u-pass" placeholder="Create a strong password"/></div>
-      <button class="btn" onclick="doRegister('university')">Create Institutional Account →</button>
+      <form action="index.html" method="GET">
+        <div class="form-group"><label>Institution Name *</label><input type="text" name="institution" placeholder="University or research institution name" required/></div>
+        <div class="form-row">
+          <div class="form-group"><label>Department</label><input type="text" name="dept" placeholder="e.g. Computer Science"/></div>
+          <div class="form-group"><label>Country *</label><select name="country" required><option value="">Select country</option><option>Kenya</option><option>Uganda</option><option>Tanzania</option><option>Rwanda</option><option>Ethiopia</option><option>Other</option></select></div>
+        </div>
+        <div class="form-group"><label>Researcher / Contact Name *</label><input type="text" name="contact" placeholder="Principal researcher or contact person" required/></div>
+        <div class="form-group"><label>Institutional Email *</label><input type="email" name="email" placeholder="researcher@university.ac.ke" required/></div>
+        <div class="form-group"><label>Password *</label><input type="password" name="password" placeholder="Create a strong password" required minlength="6"/></div>
+        <button type="submit" class="btn">Create Institutional Account →</button>
+      </form>
     </div>
 
     <div class="alt-link">Already have an account? <a href="login.html">Log in here</a></div>
@@ -164,35 +167,6 @@ function switchTab(tab, btn) {
   document.querySelectorAll('.form-section').forEach(function(s){ s.classList.remove('active'); });
   btn.classList.add('active');
   document.getElementById('tab-' + tab).classList.add('active');
-}
-
-function val(id) {
-  var el = document.getElementById(id);
-  return el ? el.value.trim() : '';
-}
-
-function doRegister(type) {
-  var ok = true;
-  var errEl = document.getElementById('err-' + type);
-  errEl.style.display = 'none';
-
-  if (type === 'startup') {
-    if (!val('s-fname') || !val('s-lname') || !val('s-biz') || !val('s-country') || !val('s-sector') || !val('s-email') || !val('s-pass')) ok = false;
-  } else if (type === 'individual') {
-    if (!val('i-fname') || !val('i-lname') || !val('i-country') || !val('i-focus') || !val('i-email') || !val('i-pass')) ok = false;
-  } else if (type === 'organisation') {
-    if (!val('o-name') || !val('o-type') || !val('o-country') || !val('o-email') || !val('o-pass')) ok = false;
-  } else if (type === 'university') {
-    if (!val('u-name') || !val('u-country') || !val('u-contact') || !val('u-email') || !val('u-pass')) ok = false;
-  }
-
-  if (!ok) {
-    errEl.style.display = 'block';
-    return;
-  }
-
-  // All required fields filled — navigate to main website
-  window.location.replace('index.html');
 }
 </script>
 </body>

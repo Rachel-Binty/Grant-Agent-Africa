@@ -26,7 +26,6 @@
   input:focus{outline:none;border-color:var(--gold);}
   .btn{width:100%;padding:14px;background:var(--gold);color:#111;font-weight:700;font-size:1rem;border:none;border-radius:6px;cursor:pointer;transition:background .2s;margin-top:4px;}
   .btn:hover{background:var(--gold2);color:#fff;}
-  .err{color:#ff6b6b;font-size:.82rem;margin-top:-12px;margin-bottom:12px;display:none;}
   .divider{text-align:center;color:var(--border);margin:24px 0;font-size:.8rem;position:relative;}
   .divider::before,.divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:var(--border);}
   .divider::before{left:0;}.divider::after{right:0;}
@@ -59,19 +58,18 @@
     <div class="card-title">Founder / User Login</div>
     <div class="card-sub">Access your grant dashboard, saved grants, and application drafts</div>
 
-    <div class="form-group">
-      <label>Email Address</label>
-      <input type="email" id="email" placeholder="you@example.com"/>
-    </div>
-    <div id="emailErr" class="err">Please enter your email address.</div>
-
-    <div class="form-group">
-      <label>Password</label>
-      <input type="password" id="password" placeholder="Enter your password"/>
-    </div>
-    <div id="passErr" class="err">Please enter your password.</div>
-
-    <button class="btn" onclick="doLogin()">Log In →</button>
+    <!-- form action="index.html" means: when submitted, browser goes to index.html. No JS needed. -->
+    <form action="index.html" method="GET">
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="you@example.com" required/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter your password" required minlength="6"/>
+      </div>
+      <button type="submit" class="btn">Log In →</button>
+    </form>
 
     <div class="divider">— or —</div>
     <div class="alt-link">Don't have an account? <a href="register.html">Register here</a></div>
@@ -80,29 +78,5 @@
 </div>
 
 <footer>GrantAgent Africa · Africa Nazarene University · Mugisha Rachel · 25J01ABT014</footer>
-
-<script>
-function doLogin() {
-  var email = document.getElementById('email').value.trim();
-  var pass  = document.getElementById('password').value.trim();
-  var ok = true;
-
-  document.getElementById('emailErr').style.display = 'none';
-  document.getElementById('passErr').style.display  = 'none';
-
-  if (!email) { document.getElementById('emailErr').style.display = 'block'; ok = false; }
-  if (!pass)  { document.getElementById('passErr').style.display  = 'block'; ok = false; }
-
-  if (ok) {
-    // Both fields filled — go to the main website
-    window.location.replace('index.html');
-  }
-}
-
-// Also allow pressing Enter to submit
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Enter') doLogin();
-});
-</script>
 </body>
 </html>
