@@ -24,14 +24,15 @@
   label{display:block;font-size:.85rem;color:#ccc;margin-bottom:6px;font-weight:500;}
   input{width:100%;padding:12px 14px;background:#0d0d0d;border:1px solid var(--border);border-radius:6px;color:var(--white);font-size:.95rem;transition:border-color .2s;font-family:inherit;}
   input:focus{outline:none;border-color:var(--gold);}
-  .btn{display:block;width:100%;padding:14px;background:var(--gold);color:#111;font-weight:700;font-size:1rem;border:none;border-radius:6px;cursor:pointer;transition:background .2s;margin-top:4px;text-align:center;text-decoration:none;}
+  .btn{width:100%;padding:14px;background:var(--gold);color:#111;font-weight:700;font-size:1rem;border:none;border-radius:6px;cursor:pointer;transition:background .2s;margin-top:4px;}
   .btn:hover{background:var(--gold2);color:#fff;}
-  .alt-link{text-align:center;margin-top:20px;font-size:.85rem;color:var(--gray);}
-  .alt-link a{color:var(--gold);text-decoration:none;font-weight:600;}
+  .err{color:#ff6b6b;font-size:.82rem;margin-top:-12px;margin-bottom:12px;display:none;}
   .divider{text-align:center;color:var(--border);margin:24px 0;font-size:.8rem;position:relative;}
   .divider::before,.divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:var(--border);}
   .divider::before{left:0;}.divider::after{right:0;}
-  .staff-link{text-align:center;margin-top:28px;font-size:.8rem;color:var(--gray);}
+  .alt-link{text-align:center;margin-top:20px;font-size:.85rem;color:var(--gray);}
+  .alt-link a{color:var(--gold);text-decoration:none;font-weight:600;}
+  .staff-link{text-align:center;margin-top:16px;font-size:.8rem;}
   .staff-link a{color:var(--gray);text-decoration:none;}
   .staff-link a:hover{color:var(--gold);}
   footer{text-align:center;padding:16px;color:var(--gray);font-size:.75rem;border-top:1px solid var(--border);}
@@ -62,25 +63,46 @@
       <label>Email Address</label>
       <input type="email" id="email" placeholder="you@example.com"/>
     </div>
+    <div id="emailErr" class="err">Please enter your email address.</div>
+
     <div class="form-group">
       <label>Password</label>
       <input type="password" id="password" placeholder="Enter your password"/>
     </div>
+    <div id="passErr" class="err">Please enter your password.</div>
 
-    <!-- Direct link button — always works on GitHub Pages -->
-    <a href="index.html" class="btn">Log In →</a>
+    <button class="btn" onclick="doLogin()">Log In →</button>
 
     <div class="divider">— or —</div>
-
-    <div class="alt-link">
-      Don't have an account? <a href="register.html">Register here</a>
-    </div>
-    <div class="staff-link" style="margin-top:16px;">
-      <a href="admin-login.html">Staff login</a>
-    </div>
+    <div class="alt-link">Don't have an account? <a href="register.html">Register here</a></div>
+    <div class="staff-link" style="margin-top:16px;"><a href="admin-login.html">Staff login</a></div>
   </div>
 </div>
 
 <footer>GrantAgent Africa · Africa Nazarene University · Mugisha Rachel · 25J01ABT014</footer>
+
+<script>
+function doLogin() {
+  var email = document.getElementById('email').value.trim();
+  var pass  = document.getElementById('password').value.trim();
+  var ok = true;
+
+  document.getElementById('emailErr').style.display = 'none';
+  document.getElementById('passErr').style.display  = 'none';
+
+  if (!email) { document.getElementById('emailErr').style.display = 'block'; ok = false; }
+  if (!pass)  { document.getElementById('passErr').style.display  = 'block'; ok = false; }
+
+  if (ok) {
+    // Both fields filled — go to the main website
+    window.location.replace('index.html');
+  }
+}
+
+// Also allow pressing Enter to submit
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') doLogin();
+});
+</script>
 </body>
 </html>
